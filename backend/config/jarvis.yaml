@@ -1,0 +1,91 @@
+# JARVIS non-secret configuration.
+# Secrets (API keys, tokens) go in environment variables — see .env.example.
+# Every value here can be overridden by env: JARVIS_<SECTION>__<KEY>=value
+# e.g. JARVIS_SERVER__PORT=9000   or   JARVIS_VOICE__ENABLED=true
+
+server:
+  host: 127.0.0.1          # use 0.0.0.0 only together with JARVIS_API_TOKEN
+  port: 8765
+  serve_frontend: true
+  max_clients: 8
+  auth_timeout_s: 10.0
+
+security:
+  api_token_env: JARVIS_API_TOKEN
+  allow_unauthenticated_localhost: true
+  allowed_url_schemes: [http, https]
+  blocked_domains: []          # e.g. [example-bad-site.com]
+  workspace_root: ""           # empty → <home>/JarvisWorkspace
+  auto_confirm_below_risk: 45  # SYSTEM tools with risk >= this need confirmation
+
+llm:
+  provider: openai_compat
+  base_url: https://integrate.api.nvidia.com/v1
+  model: openai/gpt-oss-20b
+  api_key_env: API_KEY_NVIDIA              # set API_KEY_NVIDIA in backend/.env
+  temperature: 0.4
+  max_tokens: 1024
+  timeout_s: 60.0
+
+memory:
+  backend: sqlite
+  path: ""                   # empty → backend/data/jarvis.db
+  short_term_turns: 12
+  retention_days: 365
+  store_sensitive: false     # keep false unless you want emails/keys persisted
+  search_limit: 8
+
+tools:
+  confirmation_timeout_s: 45.0
+  default_timeout_s: 15.0
+  search_provider: ddgs      # ddgs (no key) | brave (needs BRAVE_SEARCH_API_KEY)
+  results_limit: 5
+  applications:              # allow-list for open_application (name → argv)
+    notepad: ["notepad.exe"]
+    calculator: ["calc.exe"]
+    explorer: ["explorer.exe"]
+    cmd: ["cmd.exe", "/c", "start"]   # not recommended; example of extra args
+    chrome: ["chrome.exe"]
+    edge: ["msedge.exe"]
+    firefox: ["firefox.exe"]
+    vscode: ["Code.exe"]
+
+voice:
+  enabled: false             # OFF for now — mic/wake/STT/TTS disabled
+  sample_rate: 16000
+  frame_ms: 30
+  wake_words: ["jarvis", "hey jarvis"]
+  require_wake_word: true
+  vad_energy_threshold: 0.026
+  vad_silence_ms: 700
+  speech_min_ms: 250
+  max_utterance_ms: 15000
+  barge_in: true
+  stt_provider: faster_whisper   # openai_whisper (needs key) | faster_whisper (local)
+  stt_model: whisper-1
+  faster_whisper_model: base.en
+  tts_provider: pyttsx3          # pyttsx3 (offline) | edge_tts (needs ffmpeg)
+  tts_voice: en-US-GuyNeural
+  tts_rate: "+0%"
+
+vision:
+  enabled: false             # OFF for now — camera/hand tracking disabled
+  camera_index: 0
+  width: 640
+  height: 480
+  max_fps: 30
+  num_hands: 1
+  mirror: true
+  model_path: ""             # empty → backend/models/hand_landmarker.task
+
+ui:
+  audio_frame_hz: 30.0
+  hand_cursor_hz: 30.0
+  mirror_to_client_logging: true
+  log_mirror_level: WARNING
+
+logging:
+  level: INFO
+  console: true
+  console_level: INFO
+  json_file: ""              # empty → backend/logs/jarvis.jsonl

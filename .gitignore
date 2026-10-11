@@ -1,0 +1,33 @@
+# --- secrets ---------------------------------------------------------------
+.env
+*.env
+!.env.example
+
+# --- python ----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- runtime state ---------------------------------------------------------
+backend/data/
+backend/logs/
+*.log
+backend/models/*.task
+
+# --- node ------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+
+# --- os / editor -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- transient -------------------------------------------------------------
+.git-rewrite/

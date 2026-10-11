@@ -1,0 +1,26 @@
+# JARVIS backend — core
+pydantic>=2.6
+PyYAML>=6.0
+websockets>=12.0
+httpx>=0.27
+python-dotenv>=1.0
+jsonschema>=4.21
+numpy>=1.26
+
+# system + tools
+psutil>=5.9
+Pillow>=10.0
+
+# optional capabilities (recommended; each degrades gracefully if missing)
+opencv-python>=4.9       # vision / hand tracking
+mediapipe>=0.10          # hand landmarks (Tasks API)
+sounddevice>=0.4         # microphone + speaker
+pyttsx3>=2.90            # offline text-to-speech
+edge-tts>=6.1            # neural TTS (requires ffmpeg on PATH)
+ddgs>=6.0                # web search without an API key
+faster-whisper>=1.0      # local speech-to-text
+webrtcvad>=2.0           # better voice activity detection
+
+# development
+pytest>=8.0
+pytest-asyncio>=0.23
