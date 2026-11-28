@@ -1,34 +1,26 @@
 # JARVIS
 
-A locally-run personal AI assistant with a holographic WebGL interface. Talk or type
-to it, and it reasons through an LLM, calls tools to act on your machine, speaks back,
-and reacts on screen to your voice and hand gestures.
+An AI assistant with a holographic interface. Talk or type
+to it, and it answers through an LLM, speaks back,
+and reacts on screen to your voice.
 
-The backend is a Python asyncio service; the frontend is a Three.js scene served
-straight from the backend. Every subsystem talks only through a typed event bus and a
-WebSocket protocol, so any piece (STT engine, database, renderer) can be swapped
-without touching the rest. See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full design.
+The backend is mostly Python; the frontend is a Three.js UI working straight from the backend.
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full design.
 
 ---
 
 ## Features
 
-- **Chat reasoning loop** — transcript → memory context → LLM → tool calls →
+- **Chat loop** — transcript → memory → LLM →
   confirmation → execution → spoken + on-screen reply.
-- **Tool calling with a safety gate** — a closed set of hand-written, argument-validated
-  tools. Risk-based permission levels; dangerous actions always require explicit
+- **safety gate** — a set of hand-written tools. Risk-based permission levels; dangerous actions always require valid
   confirmation and fail closed on timeout.
-- **Voice pipeline** — mic capture → energy/WebRTC VAD → wake word → local STT
-  (`faster-whisper`) → reply → TTS (`pyttsx3` / `edge-tts`), with barge-in.
-- **Hand tracking** — camera → MediaPipe landmarks → smoothed gesture classification
-  (`pinch`, `swipe`, `fist`, …) that drives an on-screen cursor and the 3D panels.
-- **Holographic UI** — WebGL core sphere, orbital rings, particle field, bloom, and an
-  audio-reactive visualizer; HUD state is driven entirely by backend events.
-- **Persistent memory** — SQLite store (with FTS search) for conversation history,
-  facts, and preferences, filtered by a privacy policy before anything is saved.
-- **Graceful degradation** — optional capabilities (voice, vision, search, neural TTS)
-  are imported lazily; if a dependency or device is missing, the rest still runs.
-
+- **Voice** — mic capture and a "faster-whisper" tool reading the actions
+- **Hand tracking** — camera → MediaPipe
+  (`pinch`, `swipe`, …) that drive the 3D panels.
+- **Holographic UI** — An interactive UI which keeps moving and almost never is in inertia.
+- **Chat memory** — SQLite for conversation history, facts, and preferences, with a privacy policy before anything is saved.
+- 
 ## Tech stack
 
 | Layer | Technology |
@@ -61,7 +53,7 @@ Jarvis/
 ## Requirements
 
 - **Python 3.11+** (developed on 3.12)
-- **Node.js 18+** — only to install Three.js locally and to run the frontend tests
+- **Node.js 18+** — only to install Three.js and to run the frontend 
 - A microphone and/or webcam are optional; the app runs without them
 
 ## Quick start
